@@ -56,6 +56,10 @@ def validate(line: str) -> None:
         raise ValueError("line must contain 'Restart required'")
     if "40 tabs" not in line:
         raise ValueError("line must contain '40 tabs'")
+    if "idle hours" not in line:
+        raise ValueError("line must keep the idle-hours confession")
+    if not line.endswith("decorative."):
+        raise ValueError("line must end on the decorative punchline")
 
 
 def main() -> int:
